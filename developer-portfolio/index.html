@@ -19,6 +19,20 @@
 .labgraph.is-cycle .edge{stroke:#ff8e88;animation:lab-pulse .45s ease 2 alternate}
 .labgraph.is-cycle .backedge{opacity:1}
 @keyframes lab-pulse{from{opacity:.62}to{opacity:1}}
+
+/* Scroll guide: the climber stays in the outer gutter. */
+.scroll-guide{position:fixed;z-index:1;right:1px;top:88px;bottom:25px;width:27px;pointer-events:none;--scroll-pos:0%;--stride:0deg;--lean:0deg}
+.scroll-guide[hidden]{display:none}
+.scroll-rope,.scroll-rope-fill{position:absolute;top:6px;bottom:6px;left:12px;width:2px;border-radius:2px}
+.scroll-rope{background:repeating-linear-gradient(to bottom,#a7895e 0 2px,#554c3b 2px 4px);opacity:.82}
+.scroll-rope-fill{background:#85f3b9;transform:scaleY(var(--progress,0));transform-origin:top;opacity:.65}
+.scroll-climber-track{position:absolute;top:19px;bottom:19px;left:0;right:0}
+.scroll-climber{position:absolute;top:var(--scroll-pos);left:0;width:27px;height:36px;transform:translateY(-50%);overflow:visible}
+.scroll-climber .body{transform-box:fill-box;transform-origin:50% 46%;transform:rotate(var(--lean))}
+.scroll-climber .outer-leg{transform-origin:14px 21px;transform:rotate(var(--stride))}
+.scroll-climber .inner-leg{transform-origin:14px 21px;transform:rotate(calc(-.7 * var(--stride)))}
+.scroll-climber .lead-arm{transform-origin:14px 13px;transform:rotate(calc(-.45 * var(--stride)))}
+@media(max-width:850px),(prefers-reduced-motion:reduce){.scroll-guide{width:2px;right:0;top:68px;bottom:0}.scroll-rope,.scroll-rope-fill{left:0;top:0;bottom:0}.scroll-rope{background:#385049}.scroll-rope-fill{opacity:1}.scroll-climber-track{display:none}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#main" aria-label="Aryan Khatana, home"><span class="monogram">AK</span><span>Aryan Khatana</span></a><div class="navlist"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/Ghrenshwar" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></nav></header><main id="main" class="wrap">
 <div class="hero"><div><p class="kicker">SOFTWARE DEVELOPER / VIT CSE ’27</p><h1>Aryan<br><span>Khatana.</span></h1><p class="lead">I build web apps and the systems behind them. My recent work covers plot reservations, background audit jobs, and visual AI workflows.</p><div class="actions"><a class="btn primary" href="#work">Explore my work ↓</a><a class="btn" href="https://github.com/Ghrenshwar" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
 <div class="heroart" aria-hidden="true"><svg viewBox="0 0 440 440"><defs><linearGradient id="heroSt"><stop stop-color="#4d9783"/><stop offset="1" stop-color="#a9fdd1"/></linearGradient></defs><g fill="none" stroke="#77c7a0" opacity=".4"><circle cx="220" cy="220" r="165" stroke-dasharray="1 6"/><circle cx="220" cy="220" r="135"/><circle cx="220" cy="220" r="107" stroke-dasharray="6 8"/><path d="M220 34V406M34 220H406" opacity=".6"/></g><g class="orbit"><ellipse cx="220" cy="220" rx="162" ry="97" transform="rotate(-32 220 220)" fill="none" stroke="url(#heroSt)" stroke-width="1.5"/><circle cx="348" cy="124" r="6" fill="#aeffd6"/><circle cx="98" cy="318" r="3.5" fill="#85f3b9"/></g><path d="m220 118 90 52v102l-90 52-90-52V170Z" fill="#142b24" stroke="url(#heroSt)" stroke-width="2"/><path d="m220 141 70 40v79l-70 40-70-40v-79Z" fill="none" stroke="#54977a"/><path d="m168 223 24-19m-24 19 24 19m80-19-24-19m24 19-24 19m-16-49-25 64" fill="none" stroke="#b4ffd7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="plate"><span>AK / Portfolio</span><span>Vellore, India</span></div></div></div>
@@ -75,5 +89,55 @@ add.addEventListener('click',()=>{
  graphic.classList.toggle('is-cycle',cycle);add.setAttribute('aria-pressed',String(returned));add.textContent=returned?'Remove return link':'Add return link';
  graphStatus.textContent=cycle?'Cycle detected: Output links back to Input. Kahn’s algorithm finds no node with zero incoming edges.':'Valid workflow: Input → Transform → Output.';
 });
+})();
+</script>
+<div class="scroll-guide" aria-hidden="true" hidden>
+  <div class="scroll-rope"></div><div class="scroll-rope-fill"></div>
+  <div class="scroll-climber-track">
+    <svg class="scroll-climber" viewBox="0 0 27 36" focusable="false">
+      <g class="body">
+        <path d="M13 12l4 2 1 7-6 1-2-5z" fill="#85f3b9" stroke="#101b18" stroke-width="1.1" stroke-linejoin="round"></path>
+        <rect x="17" y="13" width="5" height="8" rx="1.7" fill="#52768a" stroke="#142320" stroke-width="1"></rect>
+        <circle cx="15" cy="8.5" r="3.5" fill="#f2b377" stroke="#192323" stroke-width="1"></circle>
+        <path d="M11.4 8.1a3.7 3.7 0 0 1 7.4-.1z" fill="#ded38d"></path>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="lead-arm" d="M13 13l-6 2 5-10" stroke="#b2f6d0" stroke-width="2.1"></path>
+          <path d="M16 15l3 4-6-1" stroke="#6bc59d" stroke-width="2"></path>
+          <path class="inner-leg" d="M14 21l-5 5 3 5h-3" stroke="#9eafb8" stroke-width="2.4"></path>
+          <path class="outer-leg" d="M16 21l5 5-1 5h-4" stroke="#d3e2e7" stroke-width="2.4"></path>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<script>
+(() => {
+  const guide = document.querySelector('.scroll-guide');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0, previous = scrollY, phase = 0, direction = 0;
+  function render(){
+    frame = 0;
+    const y = Math.max(0, scrollY);
+    const limit = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const progress = limit ? Math.max(0, Math.min(1, y / limit)) : 0;
+    const delta = y - previous;
+    if (delta !== 0){
+      direction = delta > 0 ? 1 : -1;
+      phase += Math.min(Math.abs(delta), 120) / 20;
+    }
+    previous = y;
+    guide.hidden = limit === 0;
+    guide.style.setProperty('--progress', String(progress));
+    guide.style.setProperty('--scroll-pos', (progress * 100).toFixed(3) + '%');
+    guide.style.setProperty('--lean', (reduced.matches ? 0 : direction * 7) + 'deg');
+    guide.style.setProperty('--stride', (reduced.matches ? 0 : Math.sin(phase) * 14) + 'deg');
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(render);}
+  addEventListener('scroll', queue, {passive:true});
+  addEventListener('resize', queue, {passive:true});
+  addEventListener('pageshow', queue);
+  reduced.addEventListener('change', queue);
+  if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+  render();
 })();
 </script></body></html>
